@@ -7,6 +7,11 @@ on:
 
 permissions: {}
 
+# Rapid checkbox edits must grade one at a time, never in parallel
+concurrency:
+  group: step-1
+  cancel-in-progress: false
+
 env:
   STEP_2_FILE: ".github/steps/2-step.md"
 
@@ -46,9 +51,19 @@ jobs:
           path: exercise-toolkit
           ref: v0.9.3
 
+      # A queued run must not repost Step 2 or overwrite its comments
+      - name: Skip if Step 2 was already posted
+        id: guard
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          n=$(gh api --paginate "repos/$ISSUE_REPOSITORY/issues/$ISSUE_NUMBER/comments" --jq '[.[] | select(.body | startswith("## Step 2:"))] | length' | awk '{s+=$1} END {print s+0}')
+          if [ "$n" -gt 0 ]; then echo "done=true" >> "$GITHUB_OUTPUT"; else echo "done=false" >> "$GITHUB_OUTPUT"; fi
+
       # Ticking boxes edits the issue one click at a time, so wait for a full plan
       - name: Grade the plan
         id: grade
+        if: steps.guard.outputs.done != 'true'
         run: python3 .github/scripts/check-plan.py
 
       - name: Find last comment

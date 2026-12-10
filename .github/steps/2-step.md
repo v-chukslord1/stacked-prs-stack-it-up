@@ -22,7 +22,7 @@ Each layer of a stack lives on its own branch, and each new branch is created fr
 
    ![The Add file menu open, showing Create new file and Upload files](https://github.com/{{ full_repo_name }}/blob/main/.github/images/2-add-file-menu.png?raw=true)
 
-1. Name the file `recipe.js`. This file defines the recipe: its name, how many servings it makes, and its ingredients. Copy this into the file:
+1. Name the file `recipe.js` and leave the name field as just that, so the file lands in the root of the repository, next to `README.md`. This file defines the recipe: its name, how many servings it makes, and its ingredients. Copy this into the file:
 
    ```js
    export const recipe = {
@@ -39,6 +39,9 @@ Each layer of a stack lives on its own branch, and each new branch is created fr
 1. Select **Commit changes...**, choose **Commit directly to the `feat/recipe-model` branch**, and commit.
 
    <img src="https://github.com/{{ full_repo_name }}/blob/main/.github/images/2-commit-dialog.png?raw=true" alt="The Commit changes dialog with Commit directly to the branch selected" width="400">
+
+> [!NOTE]
+> Mona doesn't check anything yet. Your work is graded after Activity 2, when you commit `scale.js` to `feat/recipe-scaling`.
 
 <details>
 <summary>Having trouble? 🤷</summary><br/>
