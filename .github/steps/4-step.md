@@ -13,8 +13,6 @@ Pull requests in a stack merge from the bottom up. You can merge the whole stack
 
 ### ⌨️ Activity: Merge part of the stack, then the rest
 
-1. First, get a place ready for your site. In your repository, go to **Settings** > **Pages**. Under **Build and deployment**, set **Source** to **Deploy from a branch**, choose the `main` branch and the `/ (root)` folder, then select **Save**. Your site will appear once your code reaches `main`.
-
 1. Open the pull request for `feat/recipe-scaling`, the middle layer.
 
 1. In the merge box, find the stack map, then select **Merge stack**.
@@ -23,9 +21,13 @@ Pull requests in a stack merge from the bottom up. You can merge the whole stack
 
 1. Look at the other two pull requests. The pull request for `feat/recipe-model` is merged along with it, and the pull request for `feat/recipe-page` is still open and now targets `main`.
 
-1. Merge the pull request for `feat/recipe-page`.
+1. Now get a place ready for your site. In your repository, go to **Settings** > **Pages**. Under **Build and deployment**, set **Source** to **Deploy from a branch**, choose the `main` branch and the `/ (root)` folder, then select **Save**.
 
-1. Wait a minute for your site to publish. Go back to **Settings** > **Pages** and select **Visit site**. Select the **1x**, **2x**, **3x**, and **4x** buttons and watch more pancakes appear.
+1. Open the **Actions** tab and wait for the **pages build and deployment** run to finish with a green check. Publishing takes about a minute, and finishing it before your last merge keeps the two deployments from overlapping.
+
+1. Go back to the pull request for `feat/recipe-page` and merge it.
+
+1. Wait for the new **pages build and deployment** run to turn green. Go back to **Settings** > **Pages** and select **Visit site**. Select the **1x**, **2x**, **3x**, and **4x** buttons and watch more pancakes appear.
 
    ![A recording of the recipe scaler: selecting 1x, 2x, 3x, and 4x adds more plates of pancakes and increases the ingredient amounts](https://github.com/{{ full_repo_name }}/blob/main/.github/images/4-recipe-scaler-site.gif?raw=true)
 
@@ -49,7 +51,7 @@ Pull requests in a stack merge from the bottom up. You can merge the whole stack
 - If **Merge stack** is disabled, check that required checks pass. Every layer must meet the same rules as `main`.
 - If the top pull request still shows the old base branch, refresh the page. The automatic rebase can take a few seconds.
 - If a pull request shows merge conflicts, make sure you merged from the bottom up.
-- If a **pages build and deployment** run in the **Actions** tab shows a red ✗ or says it was canceled, that's expected. Saving the Pages settings and merging the stack each start a deployment, and GitHub cancels the older one when a newer one is waiting. Check the most recent run: if it is green, your site is published. If not, select **Re-run all jobs** on the latest run.
+- If the **pages build and deployment** run is still running, wait for it to finish before you merge the last pull request. Two deployments at once can cancel each other.
 - If your site shows a 404 page, wait a minute and reload. Publishing can take a short while after the final merge. Check **Settings** > **Pages** to confirm the source is `main` and `/ (root)`.
 
 </details>
