@@ -49,6 +49,7 @@ Pull requests in a stack merge from the bottom up. You can merge the whole stack
 - If **Merge stack** is disabled, check that required checks pass. Every layer must meet the same rules as `main`.
 - If the top pull request still shows the old base branch, refresh the page. The automatic rebase can take a few seconds.
 - If a pull request shows merge conflicts, make sure you merged from the bottom up.
+- If a **pages build and deployment** run in the **Actions** tab shows a red ✗ or says it was canceled, that's expected. Saving the Pages settings and merging the stack each start a deployment, and GitHub cancels the older one when a newer one is waiting. Check the most recent run: if it is green, your site is published. If not, select **Re-run all jobs** on the latest run.
 - If your site shows a 404 page, wait a minute and reload. Publishing can take a short while after the final merge. Check **Settings** > **Pages** to confirm the source is `main` and `/ (root)`.
 
 </details>
